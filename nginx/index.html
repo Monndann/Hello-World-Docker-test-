@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Docker test(251204)</title>
+</head>
+<body style="text-align: center; padding-top: 50px;">
+    <h1>Docker test(251204)</h1>
+    <input type="text" id="name" placeholder="输入名字">
+    <button onclick="testApi()">发送请求</button>
+    <h2 id="result" style="color: blue;"></h2>
+ 
+    <script>
+        function testApi() {
+            const name = document.getElementById('name').value;
+            fetch(`/api/hello?name=${name}`)
+                .then(res => res.text())
+                .then(txt => document.getElementById('result').innerText = txt);
+        }
+    </script>
+</body>
+</html>
